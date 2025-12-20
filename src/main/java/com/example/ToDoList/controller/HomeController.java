@@ -28,11 +28,11 @@ public class HomeController {
 //    public User register(@RequestBody User user){
 //        return userService.registerUser(user);
 //    }
-@PostMapping("/register")
-public RegisterResponse register(@RequestBody RegisterRequest request) {
-    User savedUser = userService.registerUser(
-            new User(request.getUsername(), request.getPassword())
-    );
+    @PostMapping("/register")
+    public RegisterResponse register(@RequestBody RegisterRequest request) {
+        User savedUser = userService.registerUser(
+                new User(request.getUsername(), request.getPassword())
+        );
 
     return new RegisterResponse(
             savedUser.getId(),

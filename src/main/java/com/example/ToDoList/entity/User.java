@@ -19,14 +19,15 @@ public class User {
     )
     private Set<Role> roles;
 
-    public User() {
-    }
+    @OneToMany(
+            mappedBy = "user",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<UserTask> tasks;
 
-    public User(Long id, String username, String password, Set<Role> roles) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.roles = roles;
+
+    public User() {
     }
 
     public User(String username, String password) {
@@ -34,6 +35,13 @@ public class User {
         this.password = password;
     }
 
+    public Set<UserTask> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(Set<UserTask> tasks) {
+        this.tasks = tasks;
+    }
     public Long getId() {
         return id;
     }
