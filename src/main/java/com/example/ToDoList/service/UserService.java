@@ -5,7 +5,6 @@ import com.example.ToDoList.entity.User_Roles;
 import com.example.ToDoList.repo.RoleMappingRepo;
 import com.example.ToDoList.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -25,14 +24,9 @@ public class UserService {
 
     public User registerUser(User user){
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userRepo.save(user);
-        Optional<User> u = userRepo.findByUsername(user.getUsername());
-        mapUserRole(u);
+        User u = userRepo.save(user);
+        roleMappingRepo.save(new User_Roles(u.getId(),2L));
         return user;
     }
 
-    public void mapUserRole(Optional<User> u){
-        User user = u.get();
-        roleMappingRepo.save(new User_Roles(user.getId(), 2L));
-    }
 }

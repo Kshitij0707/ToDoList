@@ -1,5 +1,7 @@
 package com.example.ToDoList.controller;
 
+import com.example.ToDoList.DTO.RegisterRequest;
+import com.example.ToDoList.DTO.RegisterResponse;
 import com.example.ToDoList.entity.User;
 import com.example.ToDoList.service.UserService;
 import com.example.ToDoList.utility.JwtUtility;
@@ -22,10 +24,21 @@ public class HomeController {
         return "Welcome";
     }
 
-    @GetMapping("/register")
-    public User register(@RequestBody User user){
-        return userService.registerUser(user);
-    }
+//    @GetMapping("/register")
+//    public User register(@RequestBody User user){
+//        return userService.registerUser(user);
+//    }
+@PostMapping("/register")
+public RegisterResponse register(@RequestBody RegisterRequest request) {
+    User savedUser = userService.registerUser(
+            new User(request.getUsername(), request.getPassword())
+    );
+
+    return new RegisterResponse(
+            savedUser.getId(),
+            savedUser.getUsername()
+    );
+}
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin")
