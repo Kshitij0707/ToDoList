@@ -1,5 +1,6 @@
 package com.example.ToDoList.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.util.Set;
@@ -24,6 +25,7 @@ public class User {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+    @JsonBackReference
     private Set<UserTask> tasks;
 
 

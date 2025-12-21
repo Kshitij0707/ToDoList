@@ -1,5 +1,6 @@
 package com.example.ToDoList.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import org.springframework.stereotype.Component;
 
@@ -10,27 +11,28 @@ public class UserTask {
     private Long id;
 
     @Column(name = "description")
-    private String desc;
+    private String description;
     @Column(name = "endtime")
     private String time;
     private boolean completed;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
+    @JsonBackReference
     private User user;
 
     public UserTask() {
     }
 
     public UserTask(String desc, String time, User user, boolean completed) {
-        this.desc = desc;
+        this.description = desc;
         this.time = time;
         this.user = user;
         this.completed = completed;
     }
 
     public UserTask(String desc, String time,boolean completed) {
-        this.desc = desc;
+        this.description = desc;
         this.time=time;
         this.completed = completed;
     }
@@ -39,8 +41,8 @@ public class UserTask {
         return completed;
     }
 
-    public void setCompleted(boolean completed) {
-        this.completed = completed;
+    public void setCompleted() {
+        this.completed = true;
     }
 
     public Long getId() {
@@ -52,11 +54,11 @@ public class UserTask {
     }
 
     public String getDesc() {
-        return desc;
+        return description;
     }
 
     public void setDesc(String desc) {
-        this.desc = desc;
+        this.description = desc;
     }
 
     public String getTime() {

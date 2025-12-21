@@ -5,6 +5,7 @@ import com.example.ToDoList.entity.UserTask;
 import com.example.ToDoList.entity.User_Roles;
 import com.example.ToDoList.repo.RoleMappingRepo;
 import com.example.ToDoList.repo.UserRepo;
+import com.example.ToDoList.repo.UserTasks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class UserService {
@@ -22,6 +24,9 @@ public class UserService {
 
     @Autowired
     PasswordEncoder passwordEncoder;
+
+    @Autowired
+    UserTasks userTasks;
 
     @Autowired
     private RoleMappingRepo roleMappingRepo;
@@ -51,6 +56,40 @@ public class UserService {
         task.setUser(user);
         user.getTasks().add(task);
         userRepo.save(user);
+    }
+
+    public Set<UserTask> all(){
+        String username = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        User user = userRepo.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Long id = user.getId();
+
+        return userTasks.findAllByUserId(id);
+//        return userRepo.findAllById(id);
+    }
+
+    public UserTask done(String desc){
+
+        String username = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        User user = userRepo.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Long id = user.getId();
+
+        UserTask task = userTasks.findByUserIdAndDescription(id,desc);
+        task.setCompleted();
+        userTasks.save(task);
+
+        return task;
     }
 
 
